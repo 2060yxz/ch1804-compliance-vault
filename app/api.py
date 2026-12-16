@@ -5,12 +5,20 @@
 import os, uuid
 from datetime import datetime, timedelta, timezone
 
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 from . import crypto, db, masking, policy
 
 app = FastAPI(title="骑手招聘 · 数据安全与合规模块（任务 5/5）", version="1.0.0")
+
+
+@app.exception_handler(HTTPException)
+async def contract_error(request: Request, exc: HTTPException):
+    """契约 v1 错误体：{code, message}（不是 FastAPI 默认的 {detail}）。"""
+    return JSONResponse(status_code=exc.status_code,
+                        content={"code": exc.status_code, "message": str(exc.detail)})
 
 CON = db.connect(os.environ.get("DB_PATH", ":memory:"))
 KMS = crypto.FileKMS(os.environ.get("KMS_PATH"))

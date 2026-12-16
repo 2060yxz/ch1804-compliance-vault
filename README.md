@@ -9,6 +9,9 @@ POST /api/v1/vault/tokenize    {type, value}          -> {token}
 POST /api/v1/vault/detokenize  {token, reason}         -> {type, value}   （需权限，写审计）
 ```
 
+错误体按契约 v1 统一为 `{code, message}`（不是 FastAPI 默认的 `{detail}`），例如
+`403 {"code":403,"message":"reason required"}`。
+
 被 tokenize 的真实值只以密文存在本模块，业务库拿到的 `name_token` / `phone_token` 是密文引用，直查表看不到明文。
 
 ## 一条命令启动
