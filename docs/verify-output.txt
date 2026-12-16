@@ -1,0 +1,26 @@
+# 一条命令验收的原始输出（2026-12-16，本机 Python 3.13.5）
+
+$ ./scripts/verify.sh
+== 1/4 生成合成脱敏样本 ==
+samples=240 spans=460 -> /home/rakazo/work/ch1804/samples/masking_samples.jsonl
+== 2/4 依赖清单（含漏洞扫描，若无扫描器则打印已安装版本）==
+fastapi        0.168.1
+uvicorn        0.57.0
+cryptography   51.0.1
+pydantic       2.14.4
+pytest         9.2.0
+httpx          0.29.0
+-- pip-audit --
+No known vulnerabilities found
+== 3/4 单元测试 ==
+..........                                                               [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /home/rakazo/work/ch1804/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+10 passed, 1 warning in 0.54s
+== 4/4 审计链自检 ==
+audit_verify -> OK（空表示链条完好）
+全部通过：退出码 0

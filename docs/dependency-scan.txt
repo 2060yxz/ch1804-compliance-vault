@@ -1,0 +1,17 @@
+依赖清单与漏洞扫描（2026-12-16，本机 python 3.13.5）
+
+== 已安装依赖（uv venv，等价 requirements.txt）==
+fastapi        0.168.1
+uvicorn        0.57.0
+starlette      1.10.0
+cryptography   51.0.1
+pydantic       2.14.4
+pytest         9.2.0
+httpx          0.29.0
+
+== pip-audit（PyPI Advisory / OSV）==
+$ pip-audit --progress-spinner off
+No known vulnerabilities found
+
+结论：未处理高危 0（扫描器：pip-audit 2.10.1，库 Unknown）
+复跑：uv pip install pip-audit && .venv/bin/pip-audit
