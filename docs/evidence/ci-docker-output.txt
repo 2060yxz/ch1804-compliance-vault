@@ -1,0 +1,40 @@
+docker	docker compose up --build（容器形态实测）	2026-12-18T11:17:08.4392631Z {"ok":true,"contract":"v1","kms_keys":1,"active_key":"2998"}
+docker	容器内跑验收用例	﻿2026-12-18T11:17:08.4429646Z ##[group]Run cid=$(docker compose ps -q vault)
+docker	容器内跑验收用例	2026-12-18T11:17:08.4429905Z ^[[36;1mcid=$(docker compose ps -q vault)^[[0m
+docker	容器内跑验收用例	2026-12-18T11:17:08.4430094Z ^[[36;1mdocker exec "$cid" python -m pytest -q^[[0m
+docker	容器内跑验收用例	2026-12-18T11:17:08.4459278Z shell: /usr/bin/bash -e {0}
+docker	容器内跑验收用例	2026-12-18T11:17:08.4459444Z ##[endgroup]
+docker	容器内跑验收用例	2026-12-18T11:17:09.2328935Z ..........                                                               [100%]
+docker	容器内跑验收用例	2026-12-18T11:17:09.2329427Z =============================== warnings summary ===============================
+docker	容器内跑验收用例	2026-12-18T11:17:09.2329995Z ../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1
+docker	容器内跑验收用例	2026-12-18T11:17:09.2331546Z     from starlette.testclient import TestClient as TestClient  # noqa
+docker	容器内跑验收用例	2026-12-18T11:17:09.2331823Z 
+docker	容器内跑验收用例	2026-12-18T11:17:09.2332347Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+docker	容器内跑验收用例	2026-12-18T11:17:09.2332793Z 10 passed, 1 warning in 0.32s
+docker	收尾	﻿2026-12-18T11:17:09.3382524Z ##[group]Run docker compose down -v
+docker	收尾	2026-12-18T11:17:09.3382775Z ^[[36;1mdocker compose down -v^[[0m
+docker	收尾	2026-12-18T11:17:09.3412170Z shell: /usr/bin/bash -e {0}
+docker	收尾	2026-12-18T11:17:09.3412340Z ##[endgroup]
+docker	收尾	2026-12-18T11:17:09.3899835Z  Container ch1804-compliance-vault-vault-1 Stopping 
+docker	收尾	2026-12-18T11:17:09.7173891Z  Container ch1804-compliance-vault-vault-1 Stopped 
+docker	收尾	2026-12-18T11:17:09.7174360Z  Container ch1804-compliance-vault-vault-1 Removing 
+docker	收尾	2026-12-18T11:17:09.7390423Z  Container ch1804-compliance-vault-vault-1 Removed 
+docker	收尾	2026-12-18T11:17:09.7397690Z  Volume ch1804-compliance-vault_vault-data Removing 
+docker	收尾	2026-12-18T11:17:09.7400779Z  Network ch1804-compliance-vault_default Removing 
+docker	收尾	2026-12-18T11:17:09.7416730Z  Volume ch1804-compliance-vault_vault-data Removed 
+docker	收尾	2026-12-18T11:17:09.7782620Z  Network ch1804-compliance-vault_default Removed 
+docker	Post Run actions/checkout@v4	﻿2026-12-18T11:17:09.7907309Z Post job cleanup.
+docker	Post Run actions/checkout@v4	2026-12-18T11:17:09.8532691Z [command]/usr/bin/git version
+docker	Post Run actions/checkout@v4	2026-12-18T11:17:09.8561712Z git version 2.56.1
+docker	Post Run actions/checkout@v4	2026-12-18T11:17:09.8590076Z Temporarily overriding HOME='/home/runner/work/_temp/b751715a-147c-4197-97df-8be36eb0006e' before making global git config changes
+docker	Post Run actions/checkout@v4	2026-12-18T11:17:09.8591227Z Adding repository directory to the temporary git global config as a safe directory
+docker	Post Run actions/checkout@v4	2026-12-18T11:17:09.8594347Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ch1804-compliance-vault/ch1804-compliance-vault
+docker	Post Run actions/checkout@v4	2026-12-18T11:17:09.8637675Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+docker	Post Run actions/checkout@v4	2026-12-18T11:17:09.8672940Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+docker	Post Run actions/checkout@v4	2026-12-18T11:17:09.8956156Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+docker	Post Run actions/checkout@v4	2026-12-18T11:17:09.8985091Z http.https://github.com/.extraheader
+docker	Post Run actions/checkout@v4	2026-12-18T11:17:09.8994440Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+docker	Post Run actions/checkout@v4	2026-12-18T11:17:09.9030463Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+docker	Post Run actions/checkout@v4	2026-12-18T11:17:09.9306857Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+docker	Post Run actions/checkout@v4	2026-12-18T11:17:09.9344610Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+docker	Complete job	﻿2026-12-18T11:17:09.9767135Z Cleaning up orphan processes
