@@ -1,0 +1,52 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: 单元与验收用例（投标正文承诺的 10 passed）
+        run: python -m pytest -q
+
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: 一条命令验收脚本
+        run: bash scripts/verify.sh
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: docker compose up --build（容器形态实测）
+        run: |
+          docker compose up --build -d
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8080/api/v1/health || true)
+            [ "$code" = "200" ] && break
+            sleep 2
+          done
+          echo "GET /api/v1/health -> $code"
+          curl -s http://127.0.0.1:8080/api/v1/health
+          echo
+          [ "$code" = "200" ]
+      - name: 容器内跑验收用例
+        run: |
+          cid=$(docker compose ps -q vault)
+          docker exec "$cid" python -m pytest -q
+      - name: 收尾
+        if: always()
+        run: docker compose down -v
